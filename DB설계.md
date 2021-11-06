@@ -2,30 +2,44 @@
 ## Redis
 
 ## MySQL(Prisma)
+- STRING -> VARCHAR(191)
 ### User(user)
-|id|name|email|height|weight|
-|--|--|--|--|--|
-|int|string|string|float|float|
-|pk|유저이름|유저이메일|키|몸무게|
+|칼럼|타입|옵션|설명|
+|--|--|--|--|
+|`id`|INT|PK|유저 고유 ID|
+|`name`|STRING|NOT NULL|유저이름|
+|`email`|STRING|NOT NULL|유저 이메일|
+|`height`|FLOAT||키|
+|`weight`|FLOAT||몸무게|
+
 
 ### MultiRun
-|id|title|state|description|startedAt|limitTime|limitMember|
-|--|--|--|--|--|--|--|
-|int|string|enum(string)|string|date|date|number|
-|pk|방이름|방상태|방 설명|시작시간|제한시간|최대인원|
-- state: `Open` or `Close`
+|칼럼|타입|옵션|설명|
+|--|--|--|--|
+|`id`|INT|PK|멀티런 고유 ID|
+|`title`|STRING|NOT NULL|방 이름|
+|`state`|enum(string)|NOT NULL|방 상태|
+|`description`|TEXT||방 설명|
+|`startedAt`|DATE|NOT NULL|러닝 시작 시간|
+|`limitTime`|DATE|NOT NULL|러닝 제한 시간|
+|`limitMember`|INT|NOT NULL|방 최대인원|
+- `state` : `Open` or `Close`
 
 ### MultiRunMember
-|roomId|userId|runId|
-|--|--|--|
-|int|int|Types.ObjectId(string)|
-|MultiRun 아이디(FK)|User 아이디(FK)|러닝Id(mongoose Run 아이디)|
-- MultiRun과 유저의 N:M 테이블
+|칼럼|타입|옵션|설명|
+|--|--|--|--|
+|`roomId`|INT|NOT NULL|`MultiRun`아이디 (FK)|
+|`userId`|INT|NOT NULL|`User`아이디 (FK)|
+|`runId`|Types.ObjectId(string)||러닝ID(moongoose Runnings 스키마id)|
+
 
 ### RunState
-|roomId|userId|socketId|
-|--|--|--|
-|룸 아이디|유저의 아이디|소켓 아이디|
+|칼럼|타입|옵션|설명|
+|--|--|--|--|
+|`roomId`|INT|NOT NULL|`MultiRun`아이디|
+|`userId`|INT|NOT NULL|`User` 아이디|
+|`socketId`|uuid(string?)||소켓 아이디|
+
 - 유저가 현재 어떤 룸에 접속해있는지, 소켓 연결이 끊겼는지 확인하기 위한 테이블
 - `RunState`에 유저 아이디가 없으면 참여중인 방이 없음
 - `socketId`가 비어있으면 네트워크 에러 혹은 앱을 재시작해서 socketId가 유실된 상태임.
