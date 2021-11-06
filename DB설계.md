@@ -31,7 +31,7 @@
 |`roomId`|INT|NOT NULL|`MultiRun`아이디 (FK)|
 |`userId`|INT|NOT NULL|`User`아이디 (FK)|
 |`runId`|Types.ObjectId(string)||러닝ID(moongoose Runnings 스키마id)|
-
+- `MultiRun`과 `User` 의 N:M 테이블
 
 ### RunState
 |칼럼|타입|옵션|설명|
