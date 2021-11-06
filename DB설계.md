@@ -1,4 +1,5 @@
 # 모여런 DataBase
+## Redis
 
 ## MySQL(Prisma)
 ### User(user)
@@ -26,4 +27,8 @@
 |--|--|--|
 |룸 아이디|유저의 아이디|소켓 아이디|
 - 유저가 현재 어떤 룸에 접속해있는지, 소켓 연결이 끊겼는지 확인하기 위한 테이블
-- `socketId`가 비어있으면
+- `RunState`에 유저 아이디가 없으면 참여중인 방이 없음
+- `socketId`가 비어있으면 네트워크 에러 혹은 앱을 재시작해서 socketId가 유실된 상태임.
+- socket이 disconneted 되면 러닝 상태에 socketId를 비워줌
+
+## MongoDB(Mongoose) 
