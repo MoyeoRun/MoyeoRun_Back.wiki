@@ -17,13 +17,14 @@
 |칼럼|타입|옵션|설명|
 |--|--|--|--|
 |`id`|INT|PK|멀티런 고유 ID|
+|`roomImage`|STRING||룸의 배너 이미지|
 |`title`|STRING|NOT NULL|방 이름|
 |`state`|enum(string)|NOT NULL|방 상태|
 |`description`|TEXT||방 설명|
 |`startedAt`|DATE|NOT NULL|러닝 시작 시간|
 |`limitTime`|DATE|NOT NULL|러닝 제한 시간|
 |`limitMember`|INT|NOT NULL|방 최대인원|
-- `state` : `Open` or `Close`
+- `state` : `Open` or `Close` ,`Open`: 방이 열림 멤버 모집 상태, `Close`: 러닝 중 혹은 종료된 상태
 
 ### MultiRunMember
 - `MultiRun`과 `User` 의 N:M 테이블
