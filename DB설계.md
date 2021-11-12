@@ -22,8 +22,9 @@
 |`state`|enum(string)|NOT NULL|방 상태|
 |`description`|TEXT||방 설명|
 |`startedAt`|DATE|NOT NULL|러닝 시작 시간|
-|`limitTime`|DATE|NOT NULL|러닝 제한 시간|
+|`limitTime`|STRING|NOT NULL|러닝 제한 시간|
 |`limitMember`|INT|NOT NULL|방 최대인원|
+|`targetDistance`|STRING|NOT NULL|목표 거리|
 - `state` : `Open` or `Close` ,`Open`: 방이 열림 멤버 모집 상태, `Close`: 러닝 중 혹은 종료된 상태
 
 ### MultiRunMember
