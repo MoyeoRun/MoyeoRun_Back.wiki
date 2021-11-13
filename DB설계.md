@@ -19,13 +19,13 @@
 |`id`|INT|PK|멀티런 고유 ID|
 |`roomImage`|STRING||룸의 배너 이미지|
 |`title`|STRING|NOT NULL|방 이름|
-|`state`|enum(string)|NOT NULL|방 상태|
+|`status`|enum(string)|NOT NULL|방 상태|
 |`description`|TEXT||방 설명|
-|`startedAt`|DATE|NOT NULL|러닝 시작 시간|
-|`limitTime`|STRING|NOT NULL|러닝 제한 시간|
+|`startTime`|DATE|NOT NULL|러닝 시작 시간|
+|`limitTime`|INT|NOT NULL|러닝 제한 시간|
 |`limitMember`|INT|NOT NULL|방 최대인원|
-|`targetDistance`|STRING|NOT NULL|목표 거리|
-- `state` : `Open` or `Close` ,`Open`: 방이 열림 멤버 모집 상태, `Close`: 러닝 중 혹은 종료된 상태
+|`targetDistance`|INT|NOT NULL|목표 거리|
+- `status` : `Open` or `Close` ,`Open`: 방이 열림 멤버 모집 상태, `Close`: 러닝 중 혹은 종료된 상태
 
 ### MultiRunMember
 - `MultiRun`과 `User` 의 N:M 테이블
@@ -35,9 +35,9 @@
 |`roomId`|INT|NOT NULL|`MultiRun`아이디 (FK)|
 |`userId`|INT|NOT NULL|`User`아이디 (FK)|
 |`runId`|Types.ObjectId(string)||러닝ID(moongoose Runnings 스키마id)|
+|`isOwner`|Boolean|NOT NULL, DEFAULT False|방장 여부|
 
-
-### RunState
+### RoomStatus
 |칼럼|타입|옵션|설명|
 |--|--|--|--|
 |`roomId`|INT|NOT NULL|`MultiRun`아이디|
